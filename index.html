@@ -41,34 +41,23 @@
       <li>Tap <b>Add</b>, then open ATCO Hub from the new icon.</li>
     </ol>
     <a class="btn" href="./">Open ATCO Hub now</a>
-    <p class="muted">After the app's address changes you sign in again once. The icon keeps working.</p>
+    <p class="muted">The app's address is now atco.enkivara.com. The icon keeps working.</p>
   </div>
 </main>
 <script>
-/* The app's address changes when its server restarts. link.json holds the current one, and this page sends you there.
-   With ?install it stays put instead, so that Add to Home Screen saves this fixed address rather than the app's
-   current one. Only a Cloudflare quick-tunnel address is followed, so a bad file cannot send anyone elsewhere. */
+/* The app now has a fixed address, https://atco.enkivara.com, and this page sends you there. (Until 10 Dec 2026 the
+   address changed with every restart and this page followed link.json.) With ?install it stays put instead, so
+   that an icon saved earlier from this page keeps working. */
 (function () {
   if (/[?&]install\b/.test(location.search)) {
     document.getElementById("go").hidden = true; document.getElementById("install").hidden = false;
-    /* Add to Home Screen saves the address shown, so show the plain one: the icon then opens the app, not these steps */
     history.replaceState(null, "", location.pathname);
     return;
   }
-  var msg = document.getElementById("msg"), more = document.getElementById("more");
-  var ok = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
-  fetch("link.json?t=" + Date.now(), { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (j) {
-      if (!j || !ok.test(j.url)) throw new Error("bad address");
-      msg.innerHTML = 'Opening <a id="to"></a>';
-      var a = document.getElementById("to"); a.href = j.url; a.textContent = j.url.replace("https://", "");
-      location.replace(j.url);
-    })
-    .catch(function () {
-      msg.textContent = "The app's address could not be loaded.";
-      more.textContent = "Check your connection and reload this page. If it keeps failing, the server may be off: ask the admin.";
-    });
+  var url = "https://atco.enkivara.com";
+  document.getElementById("msg").innerHTML = 'Opening <a id="to"></a>';
+  var a = document.getElementById("to"); a.href = url; a.textContent = url.replace("https://", "");
+  location.replace(url);
 })();
 </script>
 </body>
